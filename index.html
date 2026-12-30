@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Makmal Sawit: Dari Pucuk Hingga Akar</title>
+  <!-- Pustaka AI Adaptif (Enjin Logik Kabur DidikARealiti AI) -->
+  <script src="https://nazatulainiabdmajid.github.io/DidikARealiti_AI/ai-adaptif.js"></script>
+  <!-- Pustaka model-viewer untuk paparan 3D (.glb) dan AR -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f7f2;
+      --card: #ffffff;
+      --text: #1b2e1d;
+      --muted: #4f6351;
+      --alami: #2e7d32;
+      --alami-bg: #e8f5e9;
+      --renung: #ef6c00;
+      --renung-bg: #fff3e0;
+      --faham: #1565c0;
+      --faham-bg: #e3f2fd;
+      --cuba: #6a1b9a;
+      --cuba-bg: #f3e5f5;
+      --danger: #c62828;
+      --gold: #f9a825;
+      --shadow: 0 4px 14px rgba(0,0,0,0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 32px;
+    }
+
+    /* Bar Atas */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #1b4332;
+      color: #fff;
+      padding: 10px 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .counters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .pill {
+      background: rgba(255,255,255,0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-reset {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-reset.confirming {
+      background: var(--danger);
+      border-color: #fff;
+      animation: pulse 0.8s infinite alternate;
+    }
+    @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.04); } }
+
+    /* Navigasi 4 Fasa */
+    .phase-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .phase-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: rgba(255,255,255,0.15);
+      color: #e8f5e9;
+      transition: 0.2s;
+    }
+    .phase-btn.active[data-phase="1"] { background: var(--alami); color: #fff; box-shadow: 0 0 0 2px #fff inset; }
+    .phase-btn.active[data-phase="2"] { background: var(--renung); color: #fff; box-shadow: 0 0 0 2px #fff inset; }
+    .phase-btn.active[data-phase="3"] { background: var(--faham); color: #fff; box-shadow: 0 0 0 2px #fff inset; }
+    .phase-btn.active[data-phase="4"] { background: var(--cuba); color: #fff; box-shadow: 0 0 0 2px #fff inset; }
+
+    /* Bekas Utama */
+    main {
+      max-width: 920px;
+      margin: 14px auto;
+      padding: 0 12px;
+    }
+
+    /* Watak Pemandu & Sokongan Dialog */
+    .guide-box {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      border-left: 6px solid #2e7d32;
+    }
+    .guide-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #e8f5e9;
+      border: 2px solid #2e7d32;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+    }
+    .guide-content { flex: 1; }
+    .guide-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .guide-name { font-weight: 800; font-size: 0.92rem; color: #1b4332; }
+    .dialog-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .badge-PENCETUS { background: #1565c0; }
+    .badge-PERINGATAN { background: #ef6c00; }
+    .badge-CADANGAN { background: #00838f; }
+    .badge-PUJIAN { background: #2e7d32; }
+    .badge-GANJARAN { background: #d48806; }
+    .guide-text { font-size: 0.94rem; margin: 0; color: var(--text); }
+
+    /* Seksyen Fasa */
+    .phase-section { display: none; }
+    .phase-section.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .phase-title {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .subtitle { margin: 0 0 12px; color: var(--muted); font-size: 0.92rem; }
+
+    /* Butang Umum */
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.2s ease;
+      touch-action: manipulation;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--alami); color: #fff; }
+    .btn-secondary { background: #1565c0; color: #fff; }
+    .btn-renung { background: var(--renung); color: #fff; }
+    .btn-cuba { background: var(--cuba); color: #fff; }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 2px solid #cbd5cb;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    /* Model 3D Interaktif & AR dalam Fasa Alami */
+    .palm3d-viewport {
+      position: relative;
+      width: 100%;
+      height: 390px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #f7f6f4 0%, #ebe9e6 68%, #dcd7d0 100%);
+      border: 2px solid #a5d6a7;
+    }
+    model-viewer#palm-mv {
+      width: 100%;
+      height: 100%;
+      display: block;
+      --poster-color: transparent;
+    }
+    .hotspot-btn {
+      background: rgba(27, 67, 50, 0.92);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1.5px solid #a5d6a7;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .hotspot-btn:hover, .hotspot-btn.active {
+      background: #ef6c00;
+      border-color: #fff;
+      transform: scale(1.06);
+    }
+    .hotspot-btn.hidden { display: none; }
+    .ar-btn-slot {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: #1565c0;
+      color: #fff;
+      border: 2px solid #fff;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.24);
+    }
+    .glb-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 35%, #f3f8f2 0%, #e4efe3 100%);
+      z-index: 4;
+    }
+    .glb-fallback.show { display: flex; }
+    .glb-fallback-msg {
+      background: #fff8e1;
+      border: 1.5px solid #ffe082;
+      color: #6d4c00;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      max-width: 95%;
+    }
+    .glb-fallback-svg {
+      width: 210px;
+      height: 215px;
+      max-width: 100%;
+    }
+    .fallback-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 6px;
+    }
+    .palm3d-info {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #e8f5e9;
+      border-left: 4px solid #2e7d32;
+      font-size: 0.88rem;
+      color: #1b2e1d;
+    }
+    .ar-status-msg {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #e3f2fd;
+      border: 1px solid #90caf9;
+      color: #0d47a1;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    /* Fasa 1: Alami */
+    .mission-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mission-tab {
+      border: 2px solid #c8e6c9;
+      background: #f1f8e9;
+      color: #1b5e20;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+    .mission-tab.active {
+      background: var(--alami);
+      color: #fff;
+      border-color: var(--alami);
+    }
+    .mission-tab.done::after { content: " ✓"; font-weight: 900; }
+
+    .play-stage {
+      position: relative;
+      background: linear-gradient(180deg, #eef7ee 0%, #dcefdc 100%);
+      border: 2px dashed #81c784;
+      border-radius: var(--radius);
+      padding: 14px;
+      min-height: 280px;
+      overflow: hidden;
+    }
+    #cam-wrap {
+      display: none;
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+    }
+    #webcam { width: 100%; display: block; transform: scaleX(-1); }
+    #hand-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      transform: scaleX(-1);
+    }
+    .cam-status {
+      font-size: 0.8rem;
+      color: #fff;
+      background: rgba(0,0,0,0.65);
+      padding: 4px 8px;
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      border-radius: 6px;
+    }
+
+    .items-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 14px;
+      min-height: 56px;
+    }
+    .chip {
+      background: #fff;
+      border: 2px solid #66bb6a;
+      color: #1b5e20;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: grab;
+      user-select: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      touch-action: manipulation;
+    }
+    .chip.selected {
+      background: #2e7d32;
+      color: #fff;
+      border-color: #1b5e20;
+    }
+
+    .target-zone {
+      background: #fff;
+      border: 3px dashed #2e7d32;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      min-height: 108px;
+      transition: background 0.2s;
+    }
+    .target-zone.dragover { background: #c8e6c9; }
+    .target-title { font-weight: 800; color: #1b5e20; margin-bottom: 6px; }
+    .target-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      min-height: 36px;
+    }
+    .feedback-inline {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+    }
+    .feedback-inline.ok { background: #e8f5e9; color: #1b5e20; border: 1px solid #a5d6a7; display: block; }
+    .feedback-inline.err { background: #ffebee; color: #b71c1c; border: 1px solid #ef9a9a; display: block; }
+
+    /* Fasa 2: Renung */
+    .log-list {
+      max-height: 190px;
+      overflow-y: auto;
+      border: 1px solid #ffe0b2;
+      background: #fffaf2;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+    }
+    .log-item {
+      padding: 6px 0;
+      border-bottom: 1px solid #ffe0b2;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .log-item:last-child { border-bottom: none; }
+    .q-card {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .q-card label { display: block; font-weight: 700; margin-bottom: 6px; }
+    .q-card textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #d7ccc8;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      min-height: 62px;
+      resize: vertical;
+    }
+
+    /* Fasa 3: Faham */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .concept-box {
+      background: var(--faham-bg);
+      border-left: 4px solid var(--faham);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+    #kuiz-ai-adaptif {
+      background: #f8fbff;
+      border: 2px solid #bbdefb;
+      border-radius: 14px;
+      padding: 12px;
+      min-height: 120px;
+    }
+    .fb-quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 6px 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #90caf9;
+      background: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .fb-quiz-opt:hover { background: #e3f2fd; }
+
+    /* Fasa 4: Cuba */
+    .ai-level-bar {
+      background: var(--cuba-bg);
+      border: 1px solid #ce93d8;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #4a148c;
+      margin-bottom: 12px;
+    }
+    .sim-card {
+      background: #faf5fc;
+      border: 1px solid #e1bee7;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .sim-card h4 { margin: 0 0 6px; color: #4a148c; }
+    .radio-opt {
+      display: block;
+      margin: 6px 0;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .bsr-toggle {
+      display: inline-flex;
+      border: 2px solid #6a1b9a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .bsr-toggle button {
+      border: none;
+      padding: 6px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #fff;
+      color: #6a1b9a;
+    }
+    .bsr-toggle button.active {
+      background: #6a1b9a;
+      color: #fff;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 920px;
+      margin: 20px auto 0;
+      padding: 12px 14px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid #d5ddd6;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">🌴 MALAYSIAN PALM OIL BOARD 2027</div>
+    <div class="counters">
+      <span class="pill" title="Bintang">★ <span id="star-count">0</span></span>
+      <span class="pill" title="Lencana">🏅 <span id="badge-count">0</span></span>
+      <button id="btn-reset" class="btn-reset" onclick="handleReset()">🔄 Mula semula</button>
+    </div>
+  </div>
+  <nav class="phase-nav" aria-label="Navigasi Fasa">
+    <button class="phase-btn active" data-phase="1" onclick="showPhase(1)">1. Alami</button>
+    <button class="phase-btn" data-phase="2" onclick="showPhase(2)">2. Renung</button>
+    <button class="phase-btn" data-phase="3" onclick="showPhase(3)">3. Faham</button>
+    <button class="phase-btn" data-phase="4" onclick="showPhase(4)">4. Cuba</button>
+  </nav>
+</header>
+
+<main>
+  <!-- Watak Pemandu: Dr. Sawit + 5 Elemen Sokongan Dialog -->
+  <section class="guide-box" id="guide-box" aria-live="polite">
+    <div class="guide-avatar" aria-hidden="true">🧑‍🔬</div>
+    <div class="guide-content">
+      <div class="guide-header">
+        <span class="guide-name">Dr. Sawit</span>
+        <span class="dialog-badge badge-PENCETUS" id="dialog-badge">PENCETUS</span>
+      </div>
+      <p class="guide-text" id="dialog-text">Selamat datang ke Makmal Sawit! Terokai model 3D, pilih cara mula dan lengkapkan 4 misi dari pucuk hingga akar.</p>
+    </div>
+  </section>
+
+  <!-- ==================== FASA 1: ALAMI ==================== -->
+  <section class="phase-section active" id="phase-1">
+    <!-- Model 3D Interaktif Anatomi Pokok Sawit (<model-viewer> + .glb) -->
+    <div class="card" id="palm3d-card">
+      <h2 class="phase-title" style="color:var(--alami)">🌴 Model 3D Interaktif: Anatomi Pokok Sawit</h2>
+      <p class="subtitle">Pusing dan zum model 3D dengan jari atau tetikus. Ketik label (hotspot) pada bahagian pokok untuk melihat fungsinya.</p>
+
+      <div class="palm3d-viewport" id="palm3d-viewport">
+        <!-- Tukar "pokok-sawit.glb" kepada nama fail .glb anda dalam folder yang sama di GitHub -->
+        <model-viewer
+          id="palm-mv"
+          data-src="pokok-sawit.glb"
+          alt="Model 3D Anatomi Pokok Sawit Matang (CC0 Innerscene)"
+          camera-controls
+          auto-rotate
+          camera-target="0m 5.5m 0m"
+          camera-orbit="30deg 75deg 18m"
+          field-of-view="35deg"
+          ar
+          ar-scale="auto"
+          ar-modes="webxr scene-viewer quick-look"
+          shadow-intensity="0.8"
+          exposure="1.0">
+
+          <!-- 5 Label (Hotspot) dilaraskan mengikut koordinat sebenar model .glb (~11.4m tinggi) -->
+          <button class="hotspot-btn" slot="hotspot-1" data-position="0m 9.2m 0.2m" data-normal="0m 1m 0m" onclick="selectHotspot('a01', this)">
+            1. Titik tumbuh &amp; Daun tombak
+          </button>
+          <button class="hotspot-btn" slot="hotspot-2" data-position="3.2m 8.8m 1.2m" data-normal="0.5m 0.8m 0.2m" onclick="selectHotspot('a04', this)">
+            2. Pelepah &amp; Anak daun
+          </button>
+          <button class="hotspot-btn" slot="hotspot-3" data-position="0.45m 7.5m 0.45m" data-normal="0.5m 0.2m 0.8m" onclick="selectHotspot('b03', this)">
+            3. Tandan buah &amp; Bunga
+          </button>
+          <button class="hotspot-btn" slot="hotspot-4" data-position="0m 4.2m 0.45m" data-normal="0m 0m 1m" onclick="selectHotspot('c01', this)">
+            4. Batang &amp; Parut pelepah
+          </button>
+          <button class="hotspot-btn" slot="hotspot-5" data-position="-0.4m 0.25m 0.45m" data-normal="-0.4m 0.3m 0.8m" onclick="selectHotspot('d02', this)">
+            5. Akar adventitius
+          </button>
+
+          <!-- Butang AR terbina dalam model-viewer -->
+          <button slot="ar-button" class="ar-btn-slot">📱 Letak di atas meja (AR)</button>
+        </model-viewer>
+
+        <!-- Paparan Ganti Ringkas jika fail .glb belum dijumpai -->
+        <div class="glb-fallback" id="glb-fallback">
+          <div class="glb-fallback-msg">Muat naik fail .glb anda di bawah untuk pratonton terus, atau letakkan <b>pokok-sawit.glb</b> dalam folder GitHub yang sama.</div>
+          <svg class="glb-fallback-svg" viewBox="0 0 220 230" role="img" aria-label="Bentuk ganti ringkas pokok sawit">
+            <!-- Tanah -->
+            <ellipse cx="110" cy="196" rx="76" ry="18" fill="#8d6e63" opacity="0.35" />
+            <!-- Akar adventitius -->
+            <path d="M100 185 Q75 196 58 214 M106 187 Q90 202 82 220 M114 187 Q128 202 138 220 M120 185 Q145 196 162 214" stroke="#6d4c41" stroke-width="4" stroke-linecap="round" fill="none" />
+            <!-- Batang berparut -->
+            <rect x="97" y="92" width="26" height="96" rx="8" fill="#6e7880" />
+            <path d="M98 112 L122 120 M98 130 L122 138 M98 148 L122 156 M98 166 L122 174" stroke="#454a4e" stroke-width="2.5" />
+            <!-- Tandan buah & bunga -->
+            <circle cx="128" cy="106" r="13" fill="#c85212" />
+            <circle cx="92" cy="104" r="9" fill="#f4c430" />
+            <!-- Daun tombak & titik tumbuh -->
+            <polygon points="110,20 104,88 116,88" fill="#7cb342" />
+            <circle cx="110" cy="90" r="8" fill="#8bc34a" />
+            <!-- Pelepah & anak daun -->
+            <path d="M110 88 Q65 48 24 68 Q68 72 108 94 Z" fill="#2e7d32" />
+            <path d="M110 88 Q155 48 196 68 Q152 72 112 94 Z" fill="#2e7d32" />
+            <path d="M110 92 Q58 84 18 118 Q68 102 108 98 Z" fill="#43a047" />
+            <path d="M110 92 Q162 84 202 118 Q152 102 112 98 Z" fill="#43a047" />
+            <path d="M110 86 Q76 30 48 34 Q82 54 108 88 Z" fill="#558b2f" />
+            <path d="M110 86 Q144 30 172 34 Q138 54 112 88 Z" fill="#558b2f" />
+          </svg>
+          <div class="fallback-pills">
+            <button type="button" class="hotspot-btn" onclick="selectHotspot('a01', this)">1. Titik tumbuh</button>
+            <button type="button" class="hotspot-btn" onclick="selectHotspot('a04', this)">2. Pelepah &amp; Anak daun</button>
+            <button type="button" class="hotspot-btn" onclick="selectHotspot('b03', this)">3. Tandan buah</button>
+            <button type="button" class="hotspot-btn" onclick="selectHotspot('c01', this)">4. Batang</button>
+            <button type="button" class="hotspot-btn" onclick="selectHotspot('d02', this)">5. Akar adventitius</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group" style="margin-top:10px;">
+        <label class="btn btn-primary" for="glb-file-input" style="cursor:pointer;">📂 Buka Fail .glb</label>
+        <input type="file" id="glb-file-input" accept=".glb,.gltf" style="display:none;" onchange="loadLocalGLB(this)" />
+        <button class="btn btn-secondary" id="btn-ar-table" onclick="launchPalmAR()">📱 Letak di atas meja (AR)</button>
+        <button class="btn btn-outline" id="btn-toggle-labels" onclick="toggleHotspots()">🏷️ Label: Buka</button>
+        <button class="btn btn-outline" id="btn-toggle-rotate" onclick="toggleAutoRotate()">🔄 Auto-Putar: Buka</button>
+        <button class="btn btn-outline" onclick="resetCameraView()">🎯 Reset Kamera</button>
+      </div>
+
+      <div class="palm3d-info" id="palm3d-info">
+        <b>Tip Dr. Sawit:</b> Ketik mana-mana label (1–5) pada model 3D untuk meneroka bahagian pokok sawit dari pucuk hingga akar.
+      </div>
+      <div class="ar-status-msg" id="ar-status-msg"></div>
+    </div>
+
+    <!-- Aktiviti Misi Makmal Sawit -->
+    <div class="card">
+      <h2 class="phase-title" style="color:var(--alami)">🧪 Fasa 1: Alami</h2>
+      <p class="subtitle">Pilih cara interaksi, kemudian seret atau ketik bahan yang betul ke dalam sasaran dan tekan <b>Uji</b>.</p>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" id="btn-mode-touch" onclick="startMode('touch')">✋ Mula: seret dengan jari / tetikus</button>
+        <button class="btn btn-secondary" id="btn-mode-cam" onclick="startMode('cam')">📷 Mula: kamera + gerak tangan</button>
+      </div>
+
+      <div class="mission-tabs" id="mission-tabs"></div>
+
+      <div class="play-stage">
+        <div id="cam-wrap">
+          <video id="webcam" autoplay playsinline muted></video>
+          <canvas id="hand-canvas"></canvas>
+          <div class="cam-status" id="cam-status">Memulakan kamera &amp; HandLandmarker (21 titik)...</div>
+        </div>
+
+        <p style="margin:0 0 8px;font-weight:700;text-align:center;" id="mission-prompt">Pilih bahan di bawah:</p>
+        <div class="items-pool" id="items-pool"></div>
+
+        <div class="target-zone" id="target-zone" ondragover="allowDrop(event)" ondrop="dropItem(event)">
+          <div class="target-title" id="target-title">🎯 Sasaran Misi</div>
+          <div class="target-items" id="target-items"></div>
+        </div>
+
+        <div class="btn-group" style="justify-content:center;margin-top:12px;">
+          <button class="btn btn-primary" onclick="testMission()">✓ Uji</button>
+          <button class="btn btn-outline" onclick="clearTarget()">↺ Kosongkan Sasaran</button>
+        </div>
+
+        <div class="feedback-inline" id="alami-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FASA 2: RENUNG ==================== -->
+  <section class="phase-section" id="phase-2">
+    <div class="card">
+      <h2 class="phase-title" style="color:var(--renung)">🤔 Fasa 2: Renung</h2>
+      <p class="subtitle">Lihat log percubaan anda dari Fasa Alami. Jawab 3 soalan di bawah dengan bercakap atau menaip, kemudian tekan <b>Semak</b>.</p>
+
+      <h3 style="margin:0 0 6px;font-size:0.98rem;">📋 Log Percubaan Fasa Alami</h3>
+      <div class="log-list" id="attempt-log">
+        <p style="margin:4px 0;color:var(--muted);">Belum ada percubaan direkodkan. Cuba tekan "Uji" di Fasa Alami dahulu.</p>
+      </div>
+
+      <h3 style="margin:14px 0 8px;font-size:0.98rem;">💬 Soalan Refleksi (Suara / Teks)</h3>
+      <div id="renung-questions"></div>
+    </div>
+  </section>
+
+  <!-- ==================== FASA 3: FAHAM ==================== -->
+  <section class="phase-section" id="phase-3">
+    <div class="card">
+      <h2 class="phase-title" style="color:var(--faham)">💡 Fasa 3: Faham</h2>
+      <p class="subtitle">Fahami 3 konsep utama di bawah, kemudian jawab kuiz AI adaptif untuk menguji kefahaman anda.</p>
+
+      <div class="concept-grid">
+        <div class="concept-box">
+          <strong>Konsep 1: Fotosintesis &amp; Pucuk</strong><br>
+          Dengan bantuan klorofil, daun menggunakan cahaya, air dan karbon dioksida untuk menghasilkan gula (kanji) dan oksigen. Sawit hanya ada satu titik tumbuh utama.
+        </div>
+        <div class="concept-box">
+          <strong>Konsep 2: Pembiakan &amp; Buah Tenera</strong><br>
+          Bunga jantan &amp; betina berasingan pada pokok sama. Mesokarpa hasilkan minyak sawit; isirung hasilkan minyak isirung sawit.
+        </div>
+        <div class="concept-box">
+          <strong>Konsep 3: Pengangkutan &amp; Akar</strong><br>
+          Xilem angkut air &amp; mineral; floem angkut gula. Akar adventitius: primer → sekunder → tertier → akar paling halus.
+        </div>
+      </div>
+
+      <h3 style="margin:10px 0 8px;font-size:1rem;">🤖 Kuiz AI Adaptif (AIAdaptif)</h3>
+      <div id="kuiz-ai-adaptif"></div>
+    </div>
+  </section>
+
+  <!-- ==================== FASA 4: CUBA ==================== -->
+  <section class="phase-section" id="phase-4">
+    <div class="card">
+      <h2 class="phase-title" style="color:var(--cuba)">🚀 Fasa 4: Cuba</h2>
+      <p class="subtitle">Ramal hasil bagi 3 situasi kehidupan sebenar di bawah, kemudian tekan <b>Uji Situasi</b>.</p>
+
+      <div class="ai-level-bar" id="cuba-ai-bar">
+        🤖 Cadangan AIAdaptif: Memuatkan tahap anda...
+      </div>
+
+      <div id="cuba-situations"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>MALAYSIAN PALM OIL BOARD 2027</div>
+</footer>
+
+<script>
+/* ===================== DATA DARI JADUAL PERANCANGAN ===================== */
+const MISSIONS = [
+  {
+    id: 0,
+    title: "Misi 1: Fotosintesis di Anak Daun",
+    targetLabel: "🎯 Sasaran: Anak Daun",
+    correct: ["Tenaga cahaya", "Air", "Karbon dioksida"],
+    distractors: ["Debunga", "Minyak sawit", "Oksigen"],
+    missingMsg: "Tanpa salah satu bahan (cahaya, air atau karbon dioksida), fotosintesis gagal dan gula serta oksigen tidak dihasilkan.",
+    successMsg: "Syabas! Anak daun berjaya menjalankan fotosintesis untuk menghasilkan gula dan oksigen."
+  },
+  {
+    id: 1,
+    title: "Misi 2: Hasilkan Buah Sawit",
+    targetLabel: "🎯 Sasaran: Tandan Buah",
+    correct: ["Jambak bunga jantan (debunga)", "Jambak bunga betina", "Pendebungaan & persenyawaan"],
+    distractors: ["Daun tombak", "Parut pelepah", "Akar halus"],
+    missingMsg: "Jika tiada bunga betina atau tiada debunga/persenyawaan daripada bunga jantan, buah tidak akan terbentuk.",
+    successMsg: "Tepat sekali! Debunga daripada bunga jantan mensenyawakan bunga betina untuk membentuk buah."
+  },
+  {
+    id: 2,
+    title: "Misi 3: Lengkapkan Buah Tenera",
+    targetLabel: "🎯 Sasaran: Keratan Rentas Buah",
+    correct: ["Eksokarpa (kulit luar)", "Mesokarpa (minyak sawit)", "Endokarpa (tempurung nipis)", "Isirung (minyak isirung sawit)"],
+    distractors: ["Berkas vaskular", "Titik tumbuh", "Rakis"],
+    missingMsg: "Setiap lapisan penting: mesokarpa hasilkan minyak sawit, isirung hasilkan minyak isirung sawit, eksokarpa dan endokarpa melindungi bahagian dalam.",
+    successMsg: "Hebat! Buah tenera lengkap dengan kedua-dua sumber minyak iaitu mesokarpa dan isirung."
+  },
+  {
+    id: 3,
+    title: "Misi 4: Aliran Air & Mineral",
+    targetLabel: "🎯 Sasaran: Laluan Batang ke Mahkota",
+    correct: ["Akar tertier & akar halus", "Air dan mineral", "Xilem"],
+    distractors: ["Floem", "Bunga jantan", "Daun tombak"],
+    missingMsg: "Jika tiada xilem atau akar halus, air dan mineral tidak dapat diserap dan diangkut dari tanah ke daun.",
+    successMsg: "Bagus! Akar halus menyerap air dan mineral, lalu xilem mengangkutnya ke mahkota pokok."
+  }
+];
+
+const RENUNG_QUESTIONS = [
+  {
+    id: "r1",
+    q: "1. Apa yang berubah apabila air atau karbon dioksida tiada dalam sasaran anak daun?",
+    keywords: ["gagal", "tiada gula", "gula", "tiada oksigen", "oksigen", "tidak berlaku", "fotosintesis"],
+    hint: "Fikirkan apa yang dihasilkan oleh daun semasa fotosintesis."
+  },
+  {
+    id: "r2",
+    q: "2. Apa yang berubah apabila hanya jambak bunga jantan dimasukkan tanpa jambak bunga betina?",
+    keywords: ["gagal", "tiada buah", "tidak terbentuk", "bunga betina", "pendebungaan", "persenyawaan"],
+    hint: "Apakah yang perlu berlaku selepas debunga dihasilkan untuk menjadi buah?"
+  },
+  {
+    id: "r3",
+    q: "3. Apa yang berubah apabila xilem digantikan dengan floem semasa misi mengangkut air dari akar?",
+    keywords: ["gagal", "xilem", "air", "mineral", "floem", "gula"],
+    hint: "Bandingkan fungsi xilem dengan fungsi floem dalam berkas vaskular."
+  }
+];
+
+const QUIZ_BANK = [
+  { lvl:1, c:"fotosintesis", t:"Di manakah letaknya titik tumbuh sawit?", o:["Di tengah mahkota, di hujung batang","Di hujung akar primer","Di ketiak pelepah","Di dalam buah"], a:"Di tengah mahkota, di hujung batang", h:"Ia dilindungi oleh pangkal daun muda di bahagian atas pokok." },
+  { lvl:1, c:"fotosintesis", t:"Apakah fungsi utama anak daun?", o:["Fotosintesis dan pertukaran gas","Menyerap air dari tanah","Menghasilkan debunga","Menyimpan minyak isirung"], a:"Fotosintesis dan pertukaran gas", h:"Anak daun terletak di kedua-dua sisi rakis di bahagian atas pokok." },
+  { lvl:1, c:"pembiakan", t:"Bunga manakah yang menghasilkan debunga?", o:["Jambak bunga jantan","Jambak bunga betina","Tandan buah segar","Daun tombak"], a:"Jambak bunga jantan", h:"Bunga ini tumbuh di ketiak pelepah dan membantu pendebungaan." },
+  { lvl:2, c:"pembiakan", t:"Bahagian buah manakah yang menghasilkan minyak sawit?", o:["Mesokarpa","Isirung","Eksokarpa","Endokarpa"], a:"Mesokarpa", h:"Ia merupakan isi buah berserat di antara kulit luar dan tempurung." },
+  { lvl:2, c:"pembiakan", t:"Bahagian buah manakah yang menghasilkan minyak isirung sawit?", o:["Isirung","Mesokarpa","Eksokarpa","Rakis"], a:"Isirung", h:"Ia terletak di bahagian dalam biji yang dilindungi oleh tempurung keras." },
+  { lvl:2, c:"pengangkutan", t:"Apakah fungsi xilem?", o:["Mengangkut air dan mineral","Mengangkut gula","Menghasilkan oksigen","Melindungi biji"], a:"Mengangkut air dan mineral", h:"Xilem berada dalam berkas vaskular bersama floem di dalam batang." },
+  { lvl:3, c:"pengangkutan", t:"Susun kelas akar sawit daripada besar ke halus.", o:["Primer, sekunder, tertier, akar paling halus","Akar paling halus, tertier, sekunder, primer","Primer, tertier, sekunder, akar paling halus","Sekunder, primer, tertier, akar paling halus"], a:"Primer, sekunder, tertier, akar paling halus", h:"Bermula dengan akar utama dari pangkal batang dan berakhir dengan cabang paling halus." },
+  { lvl:3, c:"fotosintesis", t:"Mengapakah kerosakan yang mematikan titik tumbuh boleh menyebabkan pokok sawit mati?", o:["Pokok sawit hanya mempunyai satu titik tumbuh utama","Akar primer akan terus reput","Daun tombak akan menjadi bunga jantan","Batang mempunyai gelang tahunan yang terputus"], a:"Pokok sawit hanya mempunyai satu titik tumbuh utama", h:"Ia ialah satu-satunya pusat pertumbuhan daun dan bunga baharu." },
+  { lvl:3, c:"pengangkutan", t:"Mengapakah kenyataan 'pokok sawit mempunyai akar tunjang dan gelang tahunan batang' tidak tepat?", o:["Sawit berakar adventitius dan salur pengangkutnya (berkas vaskular) tersebar","Sawit ialah tumbuhan berbunga yang tiada batang","Akar tunjang hanya ada pada buah tenera","Gelang tahunan hanya muncul apabila terkena penyakit Ganoderma / RPB"], a:"Sawit berakar adventitius dan salur pengangkutnya (berkas vaskular) tersebar", h:"Ingat semula salah faham biasa tentang batang dan akar sawit." }
+];
+
+const PEMBETULAN_MAP = {
+  "fotosintesis": { t: "Ulang Kaji: Fotosintesis & Pucuk", d: "Daun menggunakan cahaya, air dan karbon dioksida untuk menghasilkan gula dan oksigen. Pokok sawit hanya mempunyai satu titik tumbuh utama di tengah mahkota." },
+  "pembiakan": { t: "Ulang Kaji: Pembiakan & Buah Tenera", d: "Bunga jantan menghasilkan debunga, bunga betina membentuk buah selepas pendebungaan & persenyawaan. Mesokarpa hasilkan minyak sawit; isirung hasilkan minyak isirung sawit." },
+  "pengangkutan": { t: "Ulang Kaji: Pengangkutan & Akar Adventitius", d: "Xilem angkut air dan mineral; floem angkut gula. Urutan akar dari besar ke halus: primer, sekunder, tertier, akar paling halus." }
+};
+
+const CUBA_SITUATIONS = [
+  {
+    id: "c1", lvl: 1, concept: "fotosintesis",
+    title: "Situasi 1: Pucuk Rosak",
+    desc: "Titik tumbuh pokok sawit rosak teruk. Ramalkan apa yang akan berlaku:",
+    options: ["Pokok akan tumbuh cabang baharu", "Pokok boleh mati kerana hanya ada satu titik tumbuh utama"],
+    answer: "Pokok boleh mati kerana hanya ada satu titik tumbuh utama",
+    resultOk: "Betul! Pokok sawit hanya mempunyai satu titik tumbuh utama di tengah mahkota.",
+    resultErr: "Kurang tepat. Pokok sawit tidak bercabang seperti pokok kayu biasa; kerosakan titik tumbuh boleh mematikannya."
+  },
+  {
+    id: "c2", lvl: 2, concept: "pembiakan",
+    title: "Situasi 2: Tiada Pendebungaan",
+    desc: "Sebatang pokok sawit hanya mempunyai bunga betina tanpa debunga daripada bunga jantan. Ramalkan hasilnya:",
+    options: ["Tandan buah segar tetap terbentuk", "Tandan buah segar tidak akan terbentuk"],
+    answer: "Tandan buah segar tidak akan terbentuk",
+    resultOk: "Tepat! Bunga betina memerlukan pendebungaan dan persenyawaan daripada debunga bunga jantan.",
+    resultErr: "Belum tepat. Tanpa debunga daripada bunga jantan, persenyawaan tidak berlaku dan buah tidak terbentuk."
+  },
+  {
+    id: "c3", lvl: 3, concept: "pengangkutan",
+    title: "Situasi 3: Ganoderma / Penyakit Reput Pangkal Batang (RPB)",
+    desc: "Gunakan suis Sihat / RPB untuk melihat kesan pada pangkal batang dan akar, kemudian ramalkan gejalanya:",
+    options: ["Pelepah bawah menjadi kering dan daun tombak tidak terbuka", "Akar menjadi semakin panjang dan buah berganda"],
+    answer: "Pelepah bawah menjadi kering dan daun tombak tidak terbuka",
+    resultOk: "Syabas! Apabila akar dan pangkal batang reput akibat RPB, pelepah bawah kering dan daun tombak tidak terbuka.",
+    resultErr: "Kurang tepat. Akar dan pangkal batang yang reput menyebabkan gejala seperti pelepah bawah kering dan daun tombak tidak terbuka.",
+    hasBSR: true
+  }
+];
+
+/* ===================== NEGERI & LOCALSTORAGE (SELAMAT DALAM IFRAME) ===================== */
+const STORE_KEY = "makmal_sawit_state_v2";
+function safeLoadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return {
+    stars: 0,
+    badges: [],
+    completedMissions: [],
+    logs: [],
+    renungDone: [],
+    cubaDone: []
+  };
+}
+
+let state = safeLoadState();
+let currentMission = 0;
+let selectedItems = [];
+let idleTimer = null;
+let resetArmed = false;
+let resetTimeout = null;
+let bsrMode = "sihat";
+let startTimeCuba = Date.now();
+
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  const starEl = document.getElementById("star-count");
+  const badgeEl = document.getElementById("badge-count");
+  if (starEl) starEl.textContent = state.stars;
+  if (badgeEl) badgeEl.textContent = state.badges.length;
+}
+
+function addReward(stars, badgeName) {
+  state.stars += stars;
+  if (badgeName && !state.badges.includes(badgeName)) {
+    state.badges.push(badgeName);
+    showDialog("GANJARAN", `Tahniah! Anda menerima +${stars} ★ dan lencana baharu: "${badgeName}".`);
+  } else {
+    showDialog("GANJARAN", `Syabas! Anda menerima +${stars} ★.`);
+  }
+  saveState();
+}
+
+function showDialog(jenis, teks) {
+  const badge = document.getElementById("dialog-badge");
+  const textEl = document.getElementById("dialog-text");
+  if (!badge || !textEl) return;
+  const j = ["PENCETUS","PERINGATAN","CADANGAN","PUJIAN","GANJARAN"].includes(jenis) ? jenis : "PENCETUS";
+  badge.textContent = j;
+  badge.className = "dialog-badge badge-" + j;
+  textEl.textContent = teks;
+  resetIdleTimer();
+}
+
+function resetIdleTimer() {
+  if (idleTimer) clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => {
+    showDialog("PERINGATAN", "Hai! Masih di situ? Cuba pilih satu bahan, jawab soalan, atau tekan butang Semak untuk teruskan misi.");
+  }, 25000);
+}
+
+/* ===================== NAVIGASI FASA ===================== */
+function showPhase(n) {
+  document.querySelectorAll(".phase-section").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll(".phase-btn").forEach(b => b.classList.remove("active"));
+  const sec = document.getElementById("phase-" + n);
+  const btn = document.querySelector(`.phase-btn[data-phase="${n}"]`);
+  if (sec) sec.classList.add("active");
+  if (btn) btn.classList.add("active");
+
+  if (n === 1) {
+    showDialog("PENCETUS", "Fasa Alami bermula! Terokai model 3D pokok sawit, pilih mod sentuhan atau kamera, kemudian uji setiap misi.");
+  } else if (n === 2) {
+    renderLogs();
+    showDialog("PENCETUS", "Fasa Renung bermula! Lihat log percubaan anda dan jawab soalan dengan suara atau menaip.");
+  } else if (n === 3) {
+    initAIQuiz();
+    showDialog("PENCETUS", "Fasa Faham bermula! Jawab kuiz AI adaptif yang disediakan.");
+  } else if (n === 4) {
+    renderCuba();
+    showDialog("PENCETUS", "Fasa Cuba bermula! Ramal dahulu sebelum menguji situasi sebenar.");
+  }
+  resetIdleTimer();
+}
+
+/* ===================== MULA SEMULA (2x TEKAN) ===================== */
+function handleReset() {
+  const btn = document.getElementById("btn-reset");
+  if (!resetArmed) {
+    resetArmed = true;
+    btn.classList.add("confirming");
+    btn.textContent = "Tekan lagi untuk padam semua";
+    resetTimeout = setTimeout(() => {
+      resetArmed = false;
+      btn.classList.remove("confirming");
+      btn.textContent = "🔄 Mula semula";
+    }, 4000);
+  } else {
+    clearTimeout(resetTimeout);
+    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    if (window.AIAdaptif && typeof AIAdaptif.setSemula === "function") {
+      try { AIAdaptif.setSemula(); } catch (e) {}
+    }
+    location.reload();
+  }
+}
+
+/* ===================== MODEL 3D (<model-viewer> .GLB) & AR ===================== */
+const HOTSPOT_INFO = {
+  a01: {
+    title: "Titik tumbuh & Daun tombak (Spear leaves)",
+    desc: "Titik tumbuh di tengah mahkota menghasilkan daun dan bunga baharu. Pokok sawit hanya ada satu titik tumbuh utama; daun tombak ialah daun muda tegak yang belum terbuka.",
+    target: "0m 9.0m 0m",
+    orbit: "25deg 70deg 7m"
+  },
+  a04: {
+    title: "Pelepah berduri & Anak daun menyirip (Pinnate leaflets)",
+    desc: "Tangkai pelepah dan rakis menyokong anak daun di kedua-dua sisi untuk menangkap tenaga cahaya bagi fotosintesis serta pertukaran gas.",
+    target: "2.2m 8.5m 0.8m",
+    orbit: "40deg 65deg 10m"
+  },
+  b03: {
+    title: "Tandan buah segar & Jambak bunga (Fruit bunches)",
+    desc: "Bunga jantan menghasilkan debunga, bunga betina membentuk tandan buah. Mesokarpa hasilkan minyak sawit; isirung hasilkan minyak isirung sawit.",
+    target: "0m 7.5m 0m",
+    orbit: "35deg 80deg 5m"
+  },
+  c01: {
+    title: "Batang, Parut pelepah (Boots) & Berkas vaskular",
+    desc: "Batang tegak berparut pangkal pelepah menyokong mahkota. Berkas vaskular tersebar: xilem mengangkut air dan mineral, manakala floem mengangkut gula.",
+    target: "0m 4.2m 0m",
+    orbit: "20deg 85deg 7m"
+  },
+  d02: {
+    title: "Akar adventitius (Roots)",
+    desc: "Sistem akar adventitius tumbuh daripada pangkal batang (primer → sekunder → tertier → akar paling halus) untuk mencengkam tanah serta menyerap air dan nutrien.",
+    target: "0m 0.5m 0m",
+    orbit: "30deg 75deg 5m"
+  }
+};
+
+let hotspotsVisible = true;
+let autoRotateOn = true;
+let glbLoaded = false;
+let currentBlobUrl = null;
+
+function selectHotspot(key, btnEl) {
+  const item = HOTSPOT_INFO[key];
+  if (!item) return;
+  document.querySelectorAll(".hotspot-btn").forEach(b => b.classList.remove("active"));
+  if (btnEl) btnEl.classList.add("active");
+  const info = document.getElementById("palm3d-info");
+  if (info) info.innerHTML = `<b>${item.title}:</b> ${item.desc}`;
+
+  // Fokus kamera model-viewer ke bahagian yang dipilih jika model .glb dimuatkan
+  const mv = document.getElementById("palm-mv");
+  if (mv && glbLoaded && item.target) {
+    mv.cameraTarget = item.target;
+    if (item.orbit) mv.cameraOrbit = item.orbit;
+  }
+  showDialog("PENCETUS", `${item.title} — ${item.desc}`);
+}
+
+function resetCameraView() {
+  const mv = document.getElementById("palm-mv");
+  if (!mv) return;
+  mv.cameraTarget = "0m 5.5m 0m";
+  mv.cameraOrbit = "30deg 75deg 18m";
+  mv.fieldOfView = "35deg";
+  document.querySelectorAll(".hotspot-btn").forEach(b => b.classList.remove("active"));
+}
+
+function loadLocalGLB(input) {
+  const file = input && input.files && input.files[0];
+  if (!file) return;
+  const mv = document.getElementById("palm-mv");
+  const fallback = document.getElementById("glb-fallback");
+  const msgEl = document.getElementById("ar-status-msg");
+  if (!mv) return;
+
+  if (currentBlobUrl) {
+    try { URL.revokeObjectURL(currentBlobUrl); } catch (e) {}
+  }
+  currentBlobUrl = URL.createObjectURL(file);
+  if (fallback) fallback.classList.remove("show");
+  mv.setAttribute("src", currentBlobUrl);
+  resetCameraView();
+
+  if (msgEl) {
+    msgEl.style.display = "block";
+    msgEl.textContent = `Fail 3D tempatan dimuatkan: ${file.name}`;
+  }
+  showDialog("PUJIAN", `Model 3D "${file.name}" berjaya dimuatkan! Ketik label 1–5 untuk meneroka bahagian pokok sawit.`);
+}
+
+function toggleHotspots() {
+  hotspotsVisible = !hotspotsVisible;
+  document.querySelectorAll("#palm-mv .hotspot-btn").forEach(b => {
+    b.classList.toggle("hidden", !hotspotsVisible);
+  });
+  const btn = document.getElementById("btn-toggle-labels");
+  if (btn) btn.textContent = hotspotsVisible ? "🏷️ Label: Buka" : "🏷️ Label: Tutup";
+}
+
+function toggleAutoRotate() {
+  autoRotateOn = !autoRotateOn;
+  const mv = document.getElementById("palm-mv");
+  if (mv) {
+    if (autoRotateOn) mv.setAttribute("auto-rotate", "");
+    else mv.removeAttribute("auto-rotate");
+  }
+  const btn = document.getElementById("btn-toggle-rotate");
+  if (btn) btn.textContent = autoRotateOn ? "🔄 Auto-Putar: Buka" : "🔄 Auto-Putar: Tutup";
+}
+
+function launchPalmAR() {
+  const mv = document.getElementById("palm-mv");
+  const msgEl = document.getElementById("ar-status-msg");
+  msgEl.style.display = "block";
+
+  if (!glbLoaded) {
+    msgEl.textContent = "Model 3D akan muncul selepas fail .glb dimuat naik ke GitHub. Setelah dimuat naik, buka di telefon untuk menggunakan AR.";
+    showDialog("CADANGAN", "Muat naik fail .glb dalam folder yang sama di GitHub terlebih dahulu untuk melancarkan AR.");
+    return;
+  }
+
+  if (mv && mv.canActivateAR && typeof mv.activateAR === "function") {
+    msgEl.textContent = "Membuka mod AR (WebXR / Scene Viewer / Quick Look)...";
+    mv.activateAR();
+  } else {
+    msgEl.textContent = "AR atas meja tidak disokong pada peranti/pelayar ini (buka di telefon Android atau iPhone untuk AR). Paparan 3D kekal aktif di atas.";
+    showDialog("CADANGAN", "Buka pautan GitHub ini di telefon Android atau iPhone untuk meletakkan model sawit di atas meja.");
+  }
+}
+
+function initPalmModelViewer() {
+  const mv = document.getElementById("palm-mv");
+  const fallback = document.getElementById("glb-fallback");
+  if (!mv || !fallback) return;
+
+  const showFallback = () => {
+    glbLoaded = false;
+    fallback.classList.add("show");
+  };
+
+  mv.addEventListener("load", () => {
+    glbLoaded = true;
+    fallback.classList.remove("show");
+  });
+
+  mv.addEventListener("error", showFallback);
+
+  const src = (mv.getAttribute("data-src") || "").trim();
+  const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
+
+  // Elakkan ralat URL tidak sah dalam mod pratonton (about:srcdoc / blob: / data:)
+  if (!src || src.includes("[") || src.includes("]") || !isHttp) {
+    showFallback();
+    return;
+  }
+
+  try {
+    const fullUrl = new URL(src, window.location.href).href;
+    fetch(fullUrl, { method: "HEAD" })
+      .then(res => {
+        if (res.ok) {
+          mv.setAttribute("src", fullUrl);
+        } else {
+          showFallback();
+        }
+      })
+      .catch(showFallback);
+  } catch (e) {
+    showFallback();
+  }
+}
+
+/* ===================== FASA 1: ALAMI ===================== */
+function renderMissionTabs() {
+  const wrap = document.getElementById("mission-tabs");
+  if (!wrap) return;
+  wrap.innerHTML = "";
+  MISSIONS.forEach((m, i) => {
+    const b = document.createElement("button");
+    b.className = "mission-tab" + (i === currentMission ? " active" : "") + (state.completedMissions.includes(m.id) ? " done" : "");
+    b.textContent = m.title;
+    b.onclick = () => {
+      currentMission = i;
+      selectedItems = [];
+      renderMissionTabs();
+      renderMission();
+      showDialog("PENCETUS", `Misi dipilih: ${m.title}. Masukkan semua bahan yang betul!`);
+    };
+    wrap.appendChild(b);
+  });
+}
+
+function renderMission() {
+  const m = MISSIONS[currentMission];
+  document.getElementById("target-title").textContent = m.targetLabel;
+  const fb = document.getElementById("alami-feedback");
+  fb.className = "feedback-inline";
+  fb.style.display = "none";
+
+  const all = [...m.correct, ...m.distractors].sort(() => Math.random() - 0.5);
+  const pool = document.getElementById("items-pool");
+  pool.innerHTML = "";
+  all.forEach(item => {
+    const el = document.createElement("div");
+    el.className = "chip" + (selectedItems.includes(item) ? " selected" : "");
+    el.textContent = item;
+    el.draggable = true;
+    el.ondragstart = e => e.dataTransfer.setData("text/plain", item);
+    el.onclick = () => toggleItem(item);
+    pool.appendChild(el);
+  });
+  renderTargetItems();
+}
+
+function toggleItem(item) {
+  if (selectedItems.includes(item)) {
+    selectedItems = selectedItems.filter(x => x !== item);
+  } else {
+    selectedItems.push(item);
+  }
+  renderTargetItems();
+  document.querySelectorAll("#items-pool .chip").forEach(c => {
+    c.classList.toggle("selected", selectedItems.includes(c.textContent));
+  });
+  resetIdleTimer();
+}
+
+function allowDrop(e) { e.preventDefault(); document.getElementById("target-zone").classList.add("dragover"); }
+function dropItem(e) {
+  e.preventDefault();
+  document.getElementById("target-zone").classList.remove("dragover");
+  const item = e.dataTransfer.getData("text/plain");
+  if (item && !selectedItems.includes(item)) toggleItem(item);
+}
+
+function renderTargetItems() {
+  const t = document.getElementById("target-items");
+  t.innerHTML = "";
+  if (selectedItems.length === 0) {
+    t.innerHTML = `<span style="color:#789079;font-size:0.85rem;">Seret atau ketik bahan untuk dimasukkan ke sini</span>`;
+    return;
+  }
+  selectedItems.forEach(item => {
+    const el = document.createElement("div");
+    el.className = "chip selected";
+    el.textContent = item + " ✕";
+    el.onclick = () => toggleItem(item);
+    t.appendChild(el);
+  });
+}
+
+function clearTarget() { selectedItems = []; renderMission(); }
+
+function testMission() {
+  const m = MISSIONS[currentMission];
+  const fb = document.getElementById("alami-feedback");
+  const hasAllCorrect = m.correct.every(x => selectedItems.includes(x));
+  const hasDistractor = selectedItems.some(x => m.distractors.includes(x));
+  const ok = hasAllCorrect && !hasDistractor;
+
+  state.logs.unshift({
+    mission: m.title,
+    items: selectedItems.length ? selectedItems.join(", ") : "(kosong)",
+    ok
+  });
+  saveState();
+
+  if (ok) {
+    fb.className = "feedback-inline ok";
+    fb.textContent = m.successMsg;
+    if (!state.completedMissions.includes(m.id)) {
+      state.completedMissions.push(m.id);
+      renderMissionTabs();
+      addReward(10, state.completedMissions.length === MISSIONS.length ? "Peneroka Sawit" : null);
+    } else {
+      showDialog("PUJIAN", "Betul lagi! Semua komponen yang tepat sudah lengkap.");
+    }
+  } else {
+    fb.className = "feedback-inline err";
+    fb.textContent = m.missingMsg;
+    showDialog("CADANGAN", hasDistractor ? "Ada bahan mengelirukan di dalam sasaran. Cuba keluarkan bahan yang tidak berkaitan." : "Belum cukup bahan! Pastikan semua komponen penting sudah dimasukkan.");
+  }
+}
+
+/* Mod Sentuhan & Kamera (MediaPipe Hands / HandLandmarker 21 Titik) */
+async function startMode(mode) {
+  const camWrap = document.getElementById("cam-wrap");
+  if (mode === "touch") {
+    camWrap.style.display = "none";
+    showDialog("PENCETUS", "Mod sentuhan aktif! Ketik atau seret bahan ke dalam sasaran.");
+    return;
+  }
+  camWrap.style.display = "block";
+  const status = document.getElementById("cam-status");
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+    const video = document.getElementById("webcam");
+    video.srcObject = stream;
+    status.textContent = "Kamera aktif. Memuatkan HandLandmarker (21 titik)...";
+    showDialog("PENCETUS", "Mod kamera + gerak tangan aktif! Jika rangkaian perlahan, anda tetap boleh mengetik bahan.");
+    if (window.FilesetResolver && window.HandLandmarker) {
+      const vision = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm");
+      await HandLandmarker.createFromOptions(vision, {
+        baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task" },
+        numHands: 1
+      });
+      status.textContent = "HandLandmarker sedia (21 titik dikesan).";
+    } else {
+      status.textContent = "Kamera aktif (sentuhan tetap berfungsi untuk semua misi).";
+    }
+  } catch (e) {
+    status.textContent = "Kamera tidak tersedia. Gunakan mod seret / ketik.";
+    showDialog("CADANGAN", "Kamera tidak dapat diakses. Anda boleh teruskan dengan butang sentuhan/tetikus.");
+  }
+}
+
+/* ===================== FASA 2: RENUNG (SUARA + SEMAK KATA KUNCI) ===================== */
+function renderLogs() {
+  const wrap = document.getElementById("attempt-log");
+  if (!wrap) return;
+  if (!state.logs.length) {
+    wrap.innerHTML = `<p style="margin:4px 0;color:var(--muted);">Belum ada percubaan direkodkan.</p>`;
+    return;
+  }
+  wrap.innerHTML = state.logs.slice(0, 12).map(l =>
+    `<div class="log-item"><span><b>${l.mission}:</b> ${l.items}</span><span style="font-weight:800;color:${l.ok ? '#2e7d32' : '#c62828'}">${l.ok ? 'BERJAYA' : 'GAGAL'}</span></div>`
+  ).join("");
+}
+
+function renderRenungQuestions() {
+  const wrap = document.getElementById("renung-questions");
+  if (!wrap) return;
+  wrap.innerHTML = RENUNG_QUESTIONS.map(q => `
+    <div class="q-card">
+      <label for="ans-${q.id}">${q.q}</label>
+      <textarea id="ans-${q.id}" placeholder="Taip jawapan anda di sini atau guna butang Suara..."></textarea>
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="startSpeech('${q.id}')">🎤 Suara</button>
+        <button class="btn btn-renung" onclick="checkRenung('${q.id}')">✓ Semak</button>
+      </div>
+      <div class="feedback-inline" id="fb-${q.id}"></div>
+    </div>
+  `).join("");
+}
+
+function startSpeech(qid) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    showDialog("CADANGAN", "Pelayar ini tidak menyokong suara ke teks. Sila taip jawapan anda dan tekan Semak.");
+    return;
+  }
+  const rec = new SR();
+  rec.lang = "ms-MY";
+  rec.interimResults = false;
+  showDialog("PENCETUS", "Sedang mendengar... sila sebut jawapan anda.");
+  rec.onresult = e => {
+    const text = e.results[0][0].transcript;
+    document.getElementById("ans-" + qid).value = text;
+    checkRenung(qid);
+  };
+  rec.onerror = () => showDialog("CADANGAN", "Suara tidak dapat dikesan. Cuba lagi atau taip jawapan anda.");
+  rec.start();
+}
+
+function checkRenung(qid) {
+  const q = RENUNG_QUESTIONS.find(x => x.id === qid);
+  const val = (document.getElementById("ans-" + qid).value || "").toLowerCase();
+  const fb = document.getElementById("fb-" + qid);
+  const matched = q.keywords.filter(k => val.includes(k));
+  const missing = q.keywords.filter(k => !val.includes(k));
+
+  if (matched.length >= 2) {
+    fb.className = "feedback-inline ok";
+    fb.textContent = `Bagus! Idea betul dikesan: ${matched.join(", ")}.` + (missing.length ? ` (Boleh tambah juga: ${missing.slice(0,2).join(", ")})` : "");
+    if (!state.renungDone.includes(qid)) {
+      state.renungDone.push(qid);
+      addReward(5, state.renungDone.length === RENUNG_QUESTIONS.length ? "Pemikir Reflektif" : null);
+    } else {
+      showDialog("PUJIAN", "Jawapan refleksi anda tepat!");
+    }
+  } else {
+    fb.className = "feedback-inline err";
+    fb.textContent = `Idea dikesan: ${matched.length ? matched.join(", ") : "tiada"}. Cuba sertakan idea seperti: ${missing.slice(0,3).join(", ")}.`;
+    showDialog("CADANGAN", q.hint);
+  }
+}
+
+/* ===================== FASA 3: FAHAM (AIAdaptif.kuiz + Fallback) ===================== */
+let quizInitialized = false;
+let fbIdx = 0;
+
+function initAIQuiz() {
+  if (quizInitialized) return;
+  quizInitialized = true;
+  if (window.AIAdaptif && typeof AIAdaptif.kuiz === "function") {
+    AIAdaptif.kuiz("#kuiz-ai-adaptif", {
+      soalan: QUIZ_BANK,
+      pembetulan: PEMBETULAN_MAP,
+      jumlah: 8,
+      mesej: (jenis, teks) => {
+        showDialog((jenis || "PENCETUS").toUpperCase(), teks);
+      }
+    });
+  } else {
+    renderFallbackQuiz();
+  }
+}
+
+function renderFallbackQuiz() {
+  const box = document.getElementById("kuiz-ai-adaptif");
+  if (!box) return;
+  if (fbIdx >= QUIZ_BANK.length) {
+    box.innerHTML = `<p style="font-weight:700;color:#2e7d32;">Tahniah! Semua soalan latihan selesai. Anda boleh teruskan ke Fasa 4: Cuba.</p>`;
+    return;
+  }
+  const q = QUIZ_BANK[fbIdx];
+  box.innerHTML = `
+    <p style="margin:0 0 6px;font-size:0.82rem;color:#1565c0;font-weight:700;">Soalan ${fbIdx + 1}/${QUIZ_BANK.length} (Aras ${q.lvl})</p>
+    <p style="margin:0 0 10px;font-weight:700;">${q.t}</p>
+    ${q.o.map(opt => `<button class="fb-quiz-opt" onclick="answerFallbackQuiz('${opt.replace(/'/g, "\\'")}')">${opt}</button>`).join("")}
+    <div class="feedback-inline" id="fb-quiz-msg"></div>
+  `;
+}
+
+function answerFallbackQuiz(picked) {
+  const q = QUIZ_BANK[fbIdx];
+  const msg = document.getElementById("fb-quiz-msg");
+  if (picked === q.a) {
+    msg.className = "feedback-inline ok";
+    msg.textContent = "Betul! Memuatkan soalan seterusnya...";
+    showDialog("PUJIAN", "Tepat sekali! Jawapan anda betul.");
+    fbIdx++;
+    setTimeout(renderFallbackQuiz, 900);
+  } else {
+    const rev = PEMBETULAN_MAP[q.c];
+    msg.className = "feedback-inline err";
+    msg.innerHTML = `Belum tepat. <b>Petunjuk:</b> ${q.h}<br><b>${rev.t}:</b> ${rev.d}`;
+    showDialog("CADANGAN", q.h);
+  }
+}
+
+/* ===================== FASA 4: CUBA (AIAdaptif.tahap & rekod) ===================== */
+function renderCuba() {
+  startTimeCuba = Date.now();
+  let recLvl = 1;
+  if (window.AIAdaptif && typeof AIAdaptif.tahap === "function") {
+    try { recLvl = AIAdaptif.tahap().lvl || 1; } catch (e) { recLvl = 1; }
+  }
+  const lvlText = recLvl === 1 ? "Mudah (Situasi 1)" : recLvl === 2 ? "Sederhana (Situasi 2)" : "Sukar (Situasi 3)";
+  document.getElementById("cuba-ai-bar").textContent = `🤖 Cadangan AIAdaptif berdasarkan prestasi anda: Tahap ${recLvl} — ${lvlText}`;
+
+  const wrap = document.getElementById("cuba-situations");
+  wrap.innerHTML = CUBA_SITUATIONS.map(s => `
+    <div class="sim-card">
+      <h4>${s.title}</h4>
+      <p style="margin:0 0 8px;font-size:0.9rem;">${s.desc}</p>
+      ${s.hasBSR ? `
+        <div>
+          <div class="bsr-toggle">
+            <button id="bsr-sihat" class="${bsrMode === 'sihat' ? 'active' : ''}" onclick="setBSR('sihat')">Sihat</button>
+            <button id="bsr-rpb" class="${bsrMode === 'rpb' ? 'active' : ''}" onclick="setBSR('rpb')">RPB (Ganoderma)</button>
+          </div>
+          <p id="bsr-desc" style="font-size:0.86rem;color:#4a148c;margin:4px 0 8px;">${bsrMode === 'sihat' ? 'Status Sihat: Pangkal batang dan akar kukuh, pelepah hijau.' : 'Status RPB: Akar dan pangkal batang reput, pelepah bawah kering, daun tombak tidak terbuka.'}</p>
+        </div>` : ""}
+      ${s.options.map(opt => `
+        <label class="radio-opt"><input type="radio" name="cuba-${s.id}" value="${opt}" /> ${opt}</label>
+      `).join("")}
+      <button class="btn btn-cuba" style="margin-top:8px;" onclick="testCuba('${s.id}')">Uji Situasi</button>
+      <div class="feedback-inline" id="fb-${s.id}"></div>
+    </div>
+  `).join("");
+}
+
+function setBSR(mode) {
+  bsrMode = mode;
+  document.getElementById("bsr-sihat").classList.toggle("active", mode === "sihat");
+  document.getElementById("bsr-rpb").classList.toggle("active", mode === "rpb");
+  document.getElementById("bsr-desc").textContent = mode === "sihat"
+    ? "Status Sihat: Pangkal batang dan akar kukuh, pelepah hijau."
+    : "Status RPB: Akar dan pangkal batang reput, pelepah bawah kering, daun tombak tidak terbuka.";
+}
+
+function testCuba(sid) {
+  const s = CUBA_SITUATIONS.find(x => x.id === sid);
+  const picked = document.querySelector(`input[name="cuba-${sid}"]:checked`);
+  const fb = document.getElementById("fb-" + sid);
+  if (!picked) {
+    showDialog("CADANGAN", "Sila pilih satu ramalan terlebih dahulu sebelum menekan Uji Situasi.");
+    return;
+  }
+  const ok = picked.value === s.answer;
+  const secs = Math.max(1, Math.round((Date.now() - startTimeCuba) / 1000));
+  if (window.AIAdaptif && typeof AIAdaptif.rekod === "function") {
+    try { AIAdaptif.rekod({ ok, hints: 0, secs, exp: 20, concept: s.concept }); } catch (e) {}
+  }
+
+  if (ok) {
+    fb.className = "feedback-inline ok";
+    fb.textContent = s.resultOk;
+    if (!state.cubaDone.includes(sid)) {
+      state.cubaDone.push(sid);
+      addReward(10, state.cubaDone.length === CUBA_SITUATIONS.length ? "Pakar Ladang Sawit" : null);
+    } else {
+      showDialog("PUJIAN", "Ramalan anda tepat!");
+    }
+  } else {
+    fb.className = "feedback-inline err";
+    fb.textContent = s.resultErr;
+    showDialog("CADANGAN", "Cuba fikirkan semula hubungan antara bahagian pokok dalam situasi ini.");
+  }
+}
+
+/* ===================== MULA APLIKASI ===================== */
+try {
+  saveState();
+  renderMissionTabs();
+  renderMission();
+  renderRenungQuestions();
+  resetIdleTimer();
+  initPalmModelViewer();
+} catch (err) {
+  console.error("Ralat permulaan aplikasi:", err);
+}
+</script>
+</body>
+</html>
